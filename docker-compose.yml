@@ -24,6 +24,8 @@ services:
       VEIRAHUB_DATABASE_URL: postgres://veirahub:${POSTGRES_PASSWORD}@postgres:5432/veirahub?sslmode=disable
       VEIRAHUB_MASTER_KEY: ${VEIRAHUB_MASTER_KEY:?set VEIRAHUB_MASTER_KEY (openssl rand -hex 32)}
       VEIRAHUB_PUBLIC_URL: ${VEIRAHUB_PUBLIC_URL:?set VEIRAHUB_PUBLIC_URL to the hub's https:// address}
+      VEIRAHUB_SYNC_INTERVAL: ${VEIRAHUB_SYNC_INTERVAL:-15m}
+      VEIRAHUB_SYNC_MAX_DISABLE_PERCENT: ${VEIRAHUB_SYNC_MAX_DISABLE_PERCENT:-20}
     ports:
       - "127.0.0.1:8500:8500"
     depends_on:
