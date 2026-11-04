@@ -1,0 +1,34 @@
+# VeiraHub with its Postgres. Put a TLS proxy in front of 127.0.0.1:8500.
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: veirahub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: veirahub
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veirahub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  veirahub:
+    image: ghcr.io/codeveira/veirahub:${IMAGE_TAG:-latest}
+    build:
+      context: ../veirahub
+    restart: unless-stopped
+    environment:
+      VEIRAHUB_DATABASE_URL: postgres://veirahub:${POSTGRES_PASSWORD}@postgres:5432/veirahub?sslmode=disable
+      VEIRAHUB_MASTER_KEY: ${VEIRAHUB_MASTER_KEY:?set VEIRAHUB_MASTER_KEY (openssl rand -hex 32)}
+      VEIRAHUB_PUBLIC_URL: ${VEIRAHUB_PUBLIC_URL:?set VEIRAHUB_PUBLIC_URL to the hub's https:// address}
+    ports:
+      - "127.0.0.1:8500:8500"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
