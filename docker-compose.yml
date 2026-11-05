@@ -22,7 +22,12 @@ services:
     restart: unless-stopped
     environment:
       VEIRAHUB_DATABASE_URL: postgres://veirahub:${POSTGRES_PASSWORD}@postgres:5432/veirahub?sslmode=disable
-      VEIRAHUB_MASTER_KEY: ${VEIRAHUB_MASTER_KEY:?set VEIRAHUB_MASTER_KEY (openssl rand -hex 32)}
+      # One or the other: the key itself, or where to read it in Veira Seal
+      # (the hub refuses to start with neither).
+      VEIRAHUB_MASTER_KEY: ${VEIRAHUB_MASTER_KEY:-}
+      VEIRAHUB_MASTER_KEY_SEAL_URL: ${VEIRAHUB_MASTER_KEY_SEAL_URL:-}
+      VEIRAHUB_MASTER_KEY_SEAL_TOKEN: ${VEIRAHUB_MASTER_KEY_SEAL_TOKEN:-}
+      VEIRAHUB_MASTER_KEY_SEAL_SECRET: ${VEIRAHUB_MASTER_KEY_SEAL_SECRET:-}
       VEIRAHUB_PUBLIC_URL: ${VEIRAHUB_PUBLIC_URL:?set VEIRAHUB_PUBLIC_URL to the hub's https:// address}
       VEIRAHUB_SYNC_INTERVAL: ${VEIRAHUB_SYNC_INTERVAL:-15m}
       VEIRAHUB_SYNC_MAX_DISABLE_PERCENT: ${VEIRAHUB_SYNC_MAX_DISABLE_PERCENT:-20}
