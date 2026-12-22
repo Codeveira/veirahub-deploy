@@ -1,0 +1,57 @@
+# Prometheus alert rules for VeiraHub. Set VEIRAHUB_METRICS_TOKEN, then in
+# your Prometheus:
+#
+#   rule_files:
+#     - /etc/prometheus/veirahub-alerts.yml   # this file
+#   scrape_configs:
+#     - job_name: veirahub
+#       authorization: {type: Bearer, credentials_file: /etc/prometheus/veirahub-token}
+#       static_configs:
+#         - targets: ['veirahub.internal:8500']
+groups:
+  - name: veirahub
+    rules:
+      - alert: VeiraHubDown
+        expr: up{job="veirahub"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus can't scrape VeiraHub
+          description: The hub hasn't answered /metrics for 5 minutes, or rejects the token. Tools keep logging people in from their signed configuration meanwhile.
+
+      - alert: VeiraHubToolSilent
+        expr: veirahub_tools{state="silent"} > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: A connected tool stopped checking in with VeiraHub
+          description: "{{ $value }} tool(s) sent no heartbeat for over 5 minutes, so role and account changes don't reach them. See Admin → Tools."
+
+      - alert: VeiraHubDirectorySyncFailed
+        expr: veirahub_directory_sync_ok == 0
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: The last VeiraHub directory sync failed
+          description: See Admin → Directory for the error; accounts don't follow the directory until a sync goes through.
+
+      - alert: VeiraHubSyncHeld
+        expr: veirahub_directory_sync_held > 0
+        labels: {severity: warning}
+        annotations:
+          summary: A VeiraHub directory sync is waiting for an admin
+          description: "It would disable {{ $value }} accounts, over the limit; decide in Admin → Directory."
+
+      - alert: VeiraHubLoginFailures
+        expr: veirahub_logins_24h{result="failed"} > 50
+        labels: {severity: warning}
+        annotations:
+          summary: Many failed logins to VeiraHub in the last 24 hours
+          description: "{{ $value }} failed logins. Check the audit log (Admin → Audit) for where they come from."
+
+      - alert: VeiraHubLicenceExpiresSoon
+        expr: veirahub_tool_licence_expiry_seconds < 30 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "The licence kept in VeiraHub for {{ $labels.tool }} expires within 30 days"
+          description: Renew it and save the new key in Admin → Tools.

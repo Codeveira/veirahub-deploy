@@ -13,3 +13,8 @@ The hub listens on `127.0.0.1:8500` and must be reached over HTTPS: put a
 reverse proxy with TLS in front of it, at the address in
 `VEIRAHUB_PUBLIC_URL`. Back up with `make backup`, and keep
 `VEIRAHUB_MASTER_KEY` with the backups.
+
+`monitoring/alerts.yml` has Prometheus alert rules (hub down, a tool that
+stopped checking in, a failed or held directory sync, many failed logins, a
+licence about to expire), for a Prometheus scraping `/metrics` with
+`VEIRAHUB_METRICS_TOKEN`; the scrape config is at its top.
