@@ -1,0 +1,17 @@
+# Used by docker-compose.monitoring.yml. Prometheus's entrypoint there
+# writes VEIRAHUB_METRICS_TOKEN to /prometheus/veirahub-token first.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: veirahub
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /prometheus/veirahub-token
+    static_configs:
+      - targets: ['veirahub:8500']
