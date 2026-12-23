@@ -344,6 +344,11 @@
           "expr": "veirahub_users",
           "legendFormat": "{{state}}",
           "refId": "A"
+        },
+        {
+          "refId": "B",
+          "expr": "veirahub_users_inactive",
+          "legendFormat": "no login for 90+ days"
         }
       ],
       "fieldConfig": {
