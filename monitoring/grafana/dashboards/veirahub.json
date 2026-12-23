@@ -354,6 +354,11 @@
           "refId": "C",
           "expr": "veirahub_sessions",
           "legendFormat": "logged-in sessions"
+        },
+        {
+          "refId": "D",
+          "expr": "veirahub_users_without_second_factor",
+          "legendFormat": "no second factor"
         }
       ],
       "fieldConfig": {
