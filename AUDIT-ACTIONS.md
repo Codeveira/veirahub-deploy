@@ -38,7 +38,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `2fa.recovery_codes` | New recovery codes made |
 | `2fa.reset` | An admin reset someone's second factor (lost authenticator). **Serious.** |
 | `policy.2fa` | Who has to use a second factor changed. **Serious.** |
-| `policy.sessions` | How long sessions last changed |
+| `policy.sessions` | How long sessions last changed. **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
 | `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
 
