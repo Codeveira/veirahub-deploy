@@ -18,6 +18,7 @@ keeps it for ever. A test keeps this list in step with the code.
 |---|---|
 | `login` | A sign-in to the hub, with the reason when it failed (wrong password, second factor, locked). **Serious** when the account got locked. |
 | `login.stepup` | Someone confirmed it's them again (authenticator code or security key) before a sensitive app |
+| `login.code` | A code (step-up, or changing someone's own two-factor login) refused because too many wrong ones locked the account. **Serious.** |
 | `login.new_browser` | A login from a browser the person hadn't logged in from before (the browser is in the detail); their account page shows it |
 | `sso.login` | A sign-in to an app or tool through the hub; failed when the person has no role there |
 | `logout` | A sign-out |
@@ -38,12 +39,15 @@ keeps it for ever. A test keeps this list in step with the code.
 | `2fa.reset` | An admin reset someone's second factor (lost authenticator). **Serious.** |
 | `policy.2fa` | Who has to use a second factor changed. **Serious.** |
 | `policy.sessions` | How long sessions last changed |
+| `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
+| `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
 
 ## People and roles
 
 | Action | When |
 |---|---|
-| `admin.create` | An admin account created from the command line (actor `cli`) |
+| `admin.create` | An admin account created from the command line (actor `cli`). **Serious.** |
+| `admin.reset` | The emergency admin given a new password and authenticator from the command line (actor `cli`). **Serious.** |
 | `person.check` | An admin checked what one person gets in every tool |
 | `people.export` | The people list downloaded as CSV (the filter is in the detail) |
 | `access.export` | Who-can-do-what across every tool downloaded as CSV |
