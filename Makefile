@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help up up-release down ps logs admin-create backup config
+.PHONY: help up up-release down ps logs admin-create admin-reset backup config
 
 COMPOSE := docker compose
 BACKUP_DIR ?= ./backup
@@ -30,6 +30,9 @@ logs: ## Follow the logs
 
 admin-create: ## Create the emergency admin: make admin-create USERNAME=rescue (asks for the password)
 	@read -s -p "Password (12+ characters): " pw; echo; printf '%s' "$$pw" | $(COMPOSE) exec -T veirahub /veirahub admin create -username "$(USERNAME)"
+
+admin-reset: ## New password and authenticator for the emergency admin, unlocked and logged out: make admin-reset USERNAME=rescue
+	@read -s -p "New password (12+ characters): " pw; echo; printf '%s' "$$pw" | $(COMPOSE) exec -T veirahub /veirahub admin reset -username "$(USERNAME)"
 
 backup: ## Dump the database to $(BACKUP_DIR) (keep VEIRAHUB_MASTER_KEY with it)
 	mkdir -p $(BACKUP_DIR)

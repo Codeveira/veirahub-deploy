@@ -9,6 +9,10 @@ make up-release                   # or `make up` to build from ../veirahub
 make admin-create USERNAME=rescue # the emergency admin; prints its authenticator secret
 ```
 
+If the emergency admin's password is forgotten or its phone lost,
+`make admin-reset USERNAME=rescue` gives it a new password and a new
+authenticator secret (printed once), unlocks it and logs it out everywhere.
+
 The hub listens on `127.0.0.1:8500` and must be reached over HTTPS: put a
 reverse proxy with TLS in front of it, at the address in
 `VEIRAHUB_PUBLIC_URL`. Back up with `make backup`, and keep
