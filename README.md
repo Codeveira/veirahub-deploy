@@ -24,7 +24,7 @@ database and starts the hub again.
 
 `monitoring/alerts.yml` has Prometheus alert rules (hub down, a tool that
 stopped checking in, a failed or held directory sync, many failed logins, a
-licence about to expire), for a Prometheus scraping `/metrics` with
+licence about to expire, an alerts webhook that stopped taking alerts), for a Prometheus scraping `/metrics` with
 `VEIRAHUB_METRICS_TOKEN`; the scrape config is at its top. Or run the
 bundled Prometheus and Grafana, with a ready-made dashboard: set
 `VEIRAHUB_METRICS_TOKEN` and `GRAFANA_ADMIN_PASSWORD` in `.env`, then

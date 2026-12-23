@@ -42,6 +42,13 @@ groups:
           summary: A VeiraHub directory sync is waiting for an admin
           description: "It would disable {{ $value }} accounts, over the limit; decide in Admin → Directory."
 
+      - alert: VeiraHubAlertWebhookFailing
+        expr: veirahub_alert_webhook_ok == 0
+        labels: {severity: warning}
+        annotations:
+          summary: VeiraHub's alerts webhook isn't taking alerts
+          description: The last serious audit entry couldn't be delivered, so nobody heard of it. See Admin → Audit → Alerts for the webhook's answer and send a test alert.
+
       - alert: VeiraHubLoginFailures
         expr: veirahub_logins_24h{result="failed"} > 50
         labels: {severity: warning}
