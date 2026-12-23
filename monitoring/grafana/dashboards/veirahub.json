@@ -450,6 +450,74 @@
         },
         "orientation": "horizontal"
       }
+    },
+    {
+      "id": 11,
+      "type": "stat",
+      "title": "Alerts webhook",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 20
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veirahub-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "veirahub_alert_webhook_ok",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "not taken",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "delivered",
+                  "color": "green"
+                }
+              }
+            }
+          ],
+          "noValue": "none sent yet"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "graphMode": "none",
+        "textMode": "auto"
+      }
     }
   ]
 }
