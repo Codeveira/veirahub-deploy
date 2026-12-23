@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help up up-release down ps logs admin-create admin-reset backup config
+.PHONY: help up up-release down ps logs admin-create admin-reset backup restore config
 
 COMPOSE := docker compose
 BACKUP_DIR ?= ./backup
@@ -37,3 +37,12 @@ admin-reset: ## New password and authenticator for the emergency admin, unlocked
 backup: ## Dump the database to $(BACKUP_DIR) (keep VEIRAHUB_MASTER_KEY with it)
 	mkdir -p $(BACKUP_DIR)
 	$(COMPOSE) exec -T postgres pg_dump -U veirahub veirahub > $(BACKUP_DIR)/veirahub-$$(date +%Y%m%d%H%M%S).sql
+
+restore: ## Replace the database with a dump from make backup: make restore FILE=backup/veirahub-<timestamp>.sql
+	@test -f "$(FILE)" || { echo "Usage: make restore FILE=backup/veirahub-<timestamp>.sql"; exit 1; }
+	@read -r -p "This replaces veirahub's whole database with $(FILE) (the current one is dumped first). Type restore to go on: " answer; [ "$$answer" = restore ] || { echo "Not restored."; exit 1; }
+	$(MAKE) backup
+	$(COMPOSE) stop veirahub
+	$(COMPOSE) exec -T postgres psql -U veirahub -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS veirahub WITH (FORCE)' -c 'CREATE DATABASE veirahub OWNER veirahub'
+	$(COMPOSE) exec -T postgres psql -U veirahub -d veirahub -v ON_ERROR_STOP=1 -q -o /dev/null < "$(FILE)"
+	$(COMPOSE) start veirahub
