@@ -1,0 +1,82 @@
+# Audit log actions
+
+Every entry in VeiraHub's audit log has a time, an actor (a login; `hub`,
+`sync` or `cli` for the hub itself), an action from the list below, a target
+(a person, a tool, ...), whether it went through, a detail (why it failed,
+what changed; never a password or a secret) and the client's address.
+Entries marked **serious** are what an auditor should look at first.
+
+Admins see the log under Audit, filtered by actor, action, days, failed only
+and serious only, and download it as CSV or JSON. It's kept for a year unless
+`veirahub server serve -audit-retention` (env
+`VEIRAHUB_AUDIT_RETENTION`) says otherwise; 0
+keeps it for ever. A test keeps this list in step with the code.
+
+## Signing in and out
+
+| Action | When |
+|---|---|
+| `login` | A sign-in to the hub, with the reason when it failed (wrong password, second factor, locked). **Serious** when the account got locked. |
+| `login.stepup` | Someone confirmed it's them again (authenticator code or security key) before a sensitive app |
+| `login.new_browser` | A login from a browser the person hadn't logged in from before (the browser is in the detail); their account page shows it |
+| `sso.login` | A sign-in to an app or tool through the hub; failed when the person has no role there |
+| `logout` | A sign-out |
+| `logout.session` | One of someone's sessions ended from their account page |
+| `logout.everywhere` | Someone signed out of all their sessions |
+| `logout.backchannel` | Telling a tool about a sign-out failed (actor `hub`, with the error) |
+| `person.logout` | An admin signed someone out of the hub and every tool. **Serious.** |
+
+## Second factor
+
+| Action | When |
+|---|---|
+| `2fa.setup` | An authenticator app set up |
+| `2fa.remove` | An authenticator app removed. **Serious.** |
+| `2fa.key.add` | A security key or passkey added |
+| `2fa.key.remove` | A security key or passkey removed. **Serious.** |
+| `2fa.recovery_codes` | New recovery codes made |
+| `2fa.reset` | An admin reset someone's second factor (lost authenticator). **Serious.** |
+| `policy.2fa` | Who has to use a second factor changed. **Serious.** |
+| `policy.sessions` | How long sessions last changed |
+
+## People and roles
+
+| Action | When |
+|---|---|
+| `admin.create` | An admin account created from the command line (actor `cli`) |
+| `person.check` | An admin checked what one person gets in every tool |
+| `people.export` | The people list downloaded as CSV (the filter is in the detail) |
+| `access.export` | Who-can-do-what across every tool downloaded as CSV |
+| `rule.add` | A role rule added (a group, or a person, gets a role in a tool) |
+| `rule.delete` | A role rule removed |
+
+## Directory
+
+| Action | When |
+|---|---|
+| `directory.set` | The LDAP/Active Directory connection set or changed |
+| `directory.kerberos` | Kerberos sign-in turned on, changed or off. **Serious.** |
+| `directory.sync` | A directory sync that changed accounts, or failed (actor `sync`). **Serious** when it held back from disabling too many accounts |
+| `directory.held` | An admin decided about accounts a sync held back from disabling. **Serious.** |
+
+## Tools and apps
+
+| Action | When |
+|---|---|
+| `tool.add` | A tool (Codeveira, VeiraForge, Veira Seal) added, with its enrollment token |
+| `tool.token` | A new enrollment token made for a tool |
+| `tool.enroll` | A tool enrolled with its token, or tried to (why it was refused is in the detail) |
+| `tool.client` | A tool registered or updated its sign-in client (redirect addresses) |
+| `tool.roles` | A tool published the roles it can give |
+| `tool.license` | A tool's licence key set or removed. **Serious.** |
+| `tool.delete` | A tool or app removed from the hub. **Serious.** |
+| `app.add` | An OpenID Connect app added. **Serious.** |
+| `app.addresses` | An app's redirect or logout addresses changed |
+| `app.secret` | An app's client secret replaced (whether the old one keeps working for a while is in the detail). **Serious.** |
+| `app.secret_prev_ended` | An app's previous client secret stopped working early. **Serious.** |
+
+## Audit log
+
+| Action | When |
+|---|---|
+| `audit.export` | The audit log downloaded (CSV or JSON) |

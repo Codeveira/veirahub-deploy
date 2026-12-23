@@ -27,3 +27,6 @@ docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d
 
 Grafana is at http://localhost:3001, Prometheus at http://localhost:9090
 (both on 127.0.0.1 only).
+
+Every audit log action, with when it's recorded and which are marked
+serious, is in [AUDIT-ACTIONS.md](AUDIT-ACTIONS.md).
