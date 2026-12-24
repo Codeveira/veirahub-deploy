@@ -16,8 +16,8 @@ keeps it for ever. A test keeps this list in step with the code.
 
 | Action | When |
 |---|---|
-| `login` | A sign-in to the hub, with the reason when it failed (wrong password, second factor, locked). **Serious** when the account got locked. |
-| `login.stepup` | Someone confirmed it's them again (authenticator code or security key) before a sensitive app |
+| `login` | A sign-in to the hub, with the reason when it failed (wrong password, second factor, locked). **Serious** when the account got locked, or when a security key's signature counter went back (a possible copy of the key). |
+| `login.stepup` | Someone confirmed it's them again (authenticator code or security key) before a sensitive app. **Serious** when the key's signature counter went back (a possible copy of the key). |
 | `login.code` | A code (step-up, or changing someone's own two-factor login) refused because too many wrong ones locked the account. **Serious.** |
 | `login.new_browser` | A login from a browser the person hadn't logged in from before (the browser is in the detail); their account page shows it |
 | `sso.login` | A sign-in to an app or tool through the hub; failed when the person has no role there |
