@@ -26,6 +26,8 @@ keeps it for ever. A test keeps this list in step with the code.
 | `logout.everywhere` | Someone signed out of all their sessions |
 | `logout.backchannel` | Telling a tool about a sign-out failed (actor `hub`, with the error) |
 | `person.logout` | An admin signed someone out of the hub and every tool. **Serious.** |
+| `person.disabled_inactive` | The daily check disabled a directory account with no login for the configured number of days, and signed it out of the hub and every tool (actor `hub`). **Serious.** |
+| `person.reactivate` | An admin turned back on an account disabled for not logging in. **Serious.** |
 
 ## Second factor
 
@@ -39,6 +41,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `2fa.reset` | An admin reset someone's second factor (lost authenticator). **Serious.** |
 | `policy.2fa` | Who has to use a second factor changed. **Serious.** |
 | `policy.sessions` | How long sessions last changed. **Serious.** |
+| `policy.inactive` | After how many days without a login accounts are disabled changed (or turned off). **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
 | `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
 | `siem.configure` | Where every audit entry is forwarded changed (Audit → SIEM forwarding; the address is the target, "on, <kind>" or "off" the detail). **Serious.** |
