@@ -41,6 +41,8 @@ keeps it for ever. A test keeps this list in step with the code.
 | `policy.sessions` | How long sessions last changed. **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
 | `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
+| `siem.configure` | Where every audit entry is forwarded changed (Audit → SIEM forwarding; the address is the target, "on, <kind>" or "off" the detail). **Serious.** |
+| `siem.test` | An admin sent a test entry to a SIEM; the outcome is the detail |
 
 ## People and roles
 
