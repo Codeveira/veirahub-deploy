@@ -35,6 +35,15 @@ groups:
           summary: The last VeiraHub directory sync failed
           description: See Admin → Directory for the error; accounts don't follow the directory until a sync goes through.
 
+      - alert: VeiraHubDirectorySyncStalled
+        # No sync for three intervals (and over an hour), on a hub that
+        # syncs on a schedule (VeiraHub v0.64+).
+        expr: veirahub_directory_sync_interval_seconds > 0 and veirahub_directory_sync_age_seconds > 3 * veirahub_directory_sync_interval_seconds and veirahub_directory_sync_age_seconds > 3600
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: VeiraHub's directory sync has stopped running
+          description: People who left the directory keep their access until a sync runs. See the hub's server log.
       - alert: VeiraHubSyncHeld
         expr: veirahub_directory_sync_held > 0
         labels: {severity: warning}
