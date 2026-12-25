@@ -70,3 +70,18 @@ groups:
         annotations:
           summary: Access hasn't been reviewed in the hub in 90 days
           description: Go through People and each tool's roles (Rules), fix what's wrong, and press "I reviewed who has access" at the bottom of People.
+      - alert: VeiraHubToolAccessReviewOverdue
+        # As each tool reports it (VeiraHub v0.45+). 90 days; change it to your policy.
+        expr: time() - veirahub_tool_access_review_timestamp_seconds > 90 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.tool }} hasn't had an access review in 90 days"
+          description: Review who has access in {{ $labels.tool }} itself and record it there; its page in the hub shows the date it reported.
+      - alert: VeiraHubToolWithout2FA
+        # Remove if a tool's own accounts are only break-glass ones you accept without 2FA.
+        expr: veirahub_tool_requires_2fa == 0
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.tool }} doesn't require two-factor login"
+          description: Its own accounts (not those from the hub) can sign in with a password alone. Turn on its 2FA requirement.
