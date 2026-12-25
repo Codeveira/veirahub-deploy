@@ -96,4 +96,5 @@ keeps it for ever. A test keeps this list in step with the code.
 
 | Action | When |
 |---|---|
+| `audit.anchor` | The hub, after a daily check of the hash chain that passed: the chain's newest entry and its hash, in the detail; also sent to a JSON alerts webhook. |
 | `audit.export` | The audit log downloaded (CSV or JSON) |
