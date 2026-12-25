@@ -43,6 +43,8 @@ keeps it for ever. A test keeps this list in step with the code.
 | `policy.sessions` | How long sessions last changed. **Serious.** |
 | `tool.token_rotated` | A tool replaced its own Tool API token (`POST /api/v1/tools/token`); the old one works for another hour |
 | `tool.posture` | A tool reported a change to its own sign-in settings (2FA required or not, idle logout, disabling unused accounts); the change is in the detail |
+| `attention.snooze` | An admin put a Needs attention item on the start page off for 7 days; its text is in the detail. |
+| `attention.unsnooze` | An admin showed a put-off Needs attention item again. |
 | `policy.tool_baseline` | What each tool's own sign-in settings should be changed (Security); only used to flag tools that differ. |
 | `policy.inactive` | After how many days without a login accounts are disabled changed (or turned off). **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
