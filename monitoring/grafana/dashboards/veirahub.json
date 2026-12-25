@@ -518,6 +518,59 @@
         "graphMode": "none",
         "textMode": "auto"
       }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Needs attention",
+      "gridPos": {
+        "h": 4,
+        "w": 18,
+        "x": 6,
+        "y": 20
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veirahub-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "veirahub_attention_items",
+          "instant": true,
+          "legendFormat": "{{kind}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
     }
   ]
 }

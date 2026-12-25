@@ -85,3 +85,12 @@ groups:
         annotations:
           summary: "{{ $labels.tool }}'s sign-in settings differ from what's expected"
           description: The tool's page in the hub (Tools) lists what differs, e.g. 2FA not required or an overdue access review. Change it in the tool itself.
+      - alert: VeiraHubNeedsAttention
+        # The hub's own integrations: SIEM forwarding failing (VeiraHub v0.58+).
+        # The other kinds have alerts of their own above.
+        expr: veirahub_attention_items{kind="integration"} > 0
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: VeiraHub's start page says an integration needs attention
+          description: SIEM forwarding or the alerts webhook is failing. The admin's start page in the hub says which and why.
