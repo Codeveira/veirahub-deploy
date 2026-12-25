@@ -46,6 +46,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `attention.snooze` | An admin put a Needs attention item on the start page off for 7 days; its text is in the detail. |
 | `attention.unsnooze` | An admin showed a put-off Needs attention item again. |
 | `policy.tool_baseline` | What each tool's own sign-in settings should be changed (Security); only used to flag tools that differ. |
+| `oidc.key_rotated` | An admin rotated the token signing key (Security); the target is the new key's id, the one before stays in the JWKS for 7 days. **Serious.** |
 | `policy.inactive` | After how many days without a login accounts are disabled changed (or turned off). **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
 | `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
