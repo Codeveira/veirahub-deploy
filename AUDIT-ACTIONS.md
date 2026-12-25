@@ -61,6 +61,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `access.reviewed` | An admin recorded that they reviewed who has access (People → Access review); the note is in the detail |
 | `people.export` | The people list downloaded as CSV (the filter is in the detail) |
 | `access.export` | Who-can-do-what across every tool downloaded as CSV |
+| `posture.export` | Every tool's sign-in settings and their differences from the security baseline downloaded as CSV |
 | `rule.add` | A role rule added (a group, or a person, gets a role in a tool) |
 | `rule.delete` | A role rule removed |
 
