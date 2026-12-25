@@ -41,6 +41,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `2fa.reset` | An admin reset someone's second factor (lost authenticator). **Serious.** |
 | `policy.2fa` | Who has to use a second factor changed. **Serious.** |
 | `policy.sessions` | How long sessions last changed. **Serious.** |
+| `tool.token_rotated` | A tool replaced its own Tool API token (`POST /api/v1/tools/token`); the old one works for another hour |
 | `tool.posture` | A tool reported a change to its own sign-in settings (2FA required or not, idle logout, disabling unused accounts); the change is in the detail |
 | `policy.tool_baseline` | What each tool's own sign-in settings should be changed (Security); only used to flag tools that differ. |
 | `policy.inactive` | After how many days without a login accounts are disabled changed (or turned off). **Serious.** |
