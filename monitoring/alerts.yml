@@ -62,3 +62,11 @@ groups:
         annotations:
           summary: "The licence kept in VeiraHub for {{ $labels.tool }} expires within 30 days"
           description: Renew it and save the new key in Admin → Tools.
+
+      - alert: VeiraHubAccessReviewOverdue
+        # 90 days here; change it to your policy. Nothing is blocked.
+        expr: time() - veirahub_access_review_last_timestamp_seconds > 90 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: Access hasn't been reviewed in the hub in 90 days
+          description: Go through People and each tool's roles (Rules), fix what's wrong, and press "I reviewed who has access" at the bottom of People.

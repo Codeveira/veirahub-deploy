@@ -55,6 +55,7 @@ keeps it for ever. A test keeps this list in step with the code.
 | `admin.reset` | The emergency admin given a new password and authenticator from the command line (actor `cli`). **Serious.** |
 | `admin.password` | The emergency admin changed its own password on its account page (current password and a code), logging it out everywhere; `ok` false for a wrong password or code. **Serious** when it went through. |
 | `person.check` | An admin checked what one person gets in every tool |
+| `access.reviewed` | An admin recorded that they reviewed who has access (People → Access review); the note is in the detail |
 | `people.export` | The people list downloaded as CSV (the filter is in the detail) |
 | `access.export` | Who-can-do-what across every tool downloaded as CSV |
 | `rule.add` | A role rule added (a group, or a person, gets a role in a tool) |
