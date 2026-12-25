@@ -70,6 +70,13 @@ groups:
         annotations:
           summary: Access hasn't been reviewed in the hub in 90 days
           description: Go through People and each tool's roles (Rules), fix what's wrong, and press "I reviewed who has access" at the bottom of People.
+      - alert: VeiraHubToolTokenStale
+        # Tools replace their token about every 90 days (VeiraHub v0.54+).
+        expr: veirahub_tool_token_age_seconds > 180 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.tool }} hasn't replaced its Tool API token in 180 days"
+          description: The tool is too old to replace it, or failing to (see its log). Update it, or give it a new enrollment token under Tools and connect it again.
       - alert: VeiraHubToolSettingsDiffer
         # Against Security -> What each tool should ask in the hub (VeiraHub v0.48+).
         expr: veirahub_tool_posture_issues > 0
