@@ -94,6 +94,13 @@ groups:
         annotations:
           summary: "{{ $labels.tool }}'s sign-in settings differ from what's expected"
           description: The tool's page in the hub (Tools) lists what differs, e.g. 2FA not required or an overdue access review. Change it in the tool itself.
+      - alert: VeiraHubAuditLogTampered
+        # VeiraHub v0.67.0+: the server's daily check of the audit log.
+        expr: veirahub_audit_check_ok == 0
+        labels: {severity: critical}
+        annotations:
+          summary: VeiraHub's audit log doesn't check out
+          description: Its hash chain is broken, so entries may have been changed or removed. The Audit page says where; compare it with the SIEM's copy.
       - alert: VeiraHubNeedsAttention
         # The hub's own integrations: SIEM forwarding failing (VeiraHub v0.58+).
         # The other kinds have alerts of their own above.
