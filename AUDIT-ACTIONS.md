@@ -42,11 +42,13 @@ keeps it for ever. A test keeps this list in step with the code.
 | `policy.2fa` | Who has to use a second factor changed. **Serious.** |
 | `policy.sessions` | How long sessions last changed. **Serious.** |
 | `tool.token_rotated` | A tool replaced its own Tool API token (`POST /api/v1/tools/token`); the old one works for another hour |
+| `tool.signing_key_adopted` | A tool took the hub's new configuration signing key from a handover and checks its configuration with it from now on |
 | `tool.posture` | A tool reported a change to its own sign-in settings (2FA required or not, idle logout, disabling unused accounts); the change is in the detail |
 | `attention.snooze` | An admin put a Needs attention item on the start page off for 7 days; its text is in the detail. |
 | `attention.unsnooze` | An admin showed a put-off Needs attention item again. |
 | `policy.tool_baseline` | What each tool's own sign-in settings should be changed (Security); only used to flag tools that differ. |
 | `oidc.key_rotated` | An admin rotated the token signing key (Security); the target is the new key's id, the one before stays in the JWKS for 7 days. **Serious.** |
+| `hub.signing_key_rotated` | An admin replaced the configuration signing key (Security); the target is the new key's fingerprint (first 16 hex), the detail the old one's. The tools move to it on their next fetch. **Serious.** |
 | `policy.inactive` | After how many days without a login accounts are disabled changed (or turned off). **Serious.** |
 | `alerts.configure` | Where serious entries are sent as alerts changed (Audit → Alerts; the address is the target). **Serious.** |
 | `alerts.test` | An admin sent a test alert; the webhook's answer is the detail |
