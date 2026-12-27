@@ -17,6 +17,11 @@ services:
 
   veirahub:
     image: ghcr.io/codeveira/veirahub:${IMAGE_TAG:-latest}
+    # A non-root static binary: no capabilities, no way to more privilege.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     build:
       context: ../veirahub
     restart: unless-stopped
