@@ -15,7 +15,9 @@ authenticator secret (printed once), unlocks it and logs it out everywhere.
 
 The hub listens on `127.0.0.1:8500` and must be reached over HTTPS: put a
 reverse proxy with TLS in front of it, at the address in
-`VEIRAHUB_PUBLIC_URL`. Back up with `make backup`, and keep
+`VEIRAHUB_PUBLIC_URL`, and set `VEIRAHUB_TRUST_PROXY_HOPS=1` in `.env` so
+the audit log and the login limit (20 failed logins per address in 10
+minutes) see people's addresses, not the proxy's. Back up with `make backup`, and keep
 `VEIRAHUB_MASTER_KEY` with the backups: the hub (and `admin create`) won't
 start with another key once its signing key exists. `make restore
 FILE=backup/veirahub-<timestamp>.sql` puts a dump back: it asks you to type
