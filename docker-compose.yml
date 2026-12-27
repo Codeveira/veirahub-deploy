@@ -2,6 +2,8 @@
 services:
   postgres:
     image: postgres:17-alpine
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
     environment:
       POSTGRES_USER: veirahub
