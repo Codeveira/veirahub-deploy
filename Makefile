@@ -35,8 +35,13 @@ admin-reset: ## New password and authenticator for the emergency admin, unlocked
 	@read -s -p "New password (12+ characters): " pw; echo; printf '%s' "$$pw" | $(COMPOSE) exec -T veirahub /veirahub admin reset -username "$(USERNAME)"
 
 backup: ## Dump the database to $(BACKUP_DIR) (keep VEIRAHUB_MASTER_KEY with it)
-	mkdir -p $(BACKUP_DIR)
-	$(COMPOSE) exec -T postgres pg_dump -U veirahub veirahub > $(BACKUP_DIR)/veirahub-$$(date +%Y%m%d%H%M%S).sql
+	@# Readable by this user only (password hashes, sealed secrets), and
+	@# named as a backup only once pg_dump has finished.
+	@mkdir -p $(BACKUP_DIR) && chmod 700 $(BACKUP_DIR)
+	@umask 077; f=$(BACKUP_DIR)/veirahub-$$(date +%Y%m%d%H%M%S).sql; \
+	if $(COMPOSE) exec -T postgres pg_dump -U veirahub veirahub > "$$f.partial" && [ -s "$$f.partial" ]; then \
+		mv "$$f.partial" "$$f" && echo "Backed up to $$f"; \
+	else rm -f "$$f.partial"; echo "Backup failed: nothing written." >&2; exit 1; fi
 
 restore: ## Replace the database with a dump from make backup: make restore FILE=backup/veirahub-<timestamp>.sql
 	@test -f "$(FILE)" || { echo "Usage: make restore FILE=backup/veirahub-<timestamp>.sql"; exit 1; }
