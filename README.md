@@ -5,6 +5,7 @@ the hub and its Postgres.
 
 ```sh
 cp .env.example .env              # fill it in
+make doctor                       # checks .env, Docker and the image, changes nothing
 make up-release                   # or `make up` to build from ../veirahub
 make admin-create USERNAME=rescue # the emergency admin; prints its authenticator secret
 ```

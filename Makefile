@@ -1,12 +1,15 @@
 SHELL := /bin/bash
 
-.PHONY: help up up-release down ps logs admin-create admin-reset backup restore config
+.PHONY: help doctor up up-release down ps logs admin-create admin-reset backup restore config
 
 COMPOSE := docker compose
 BACKUP_DIR ?= ./backup
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | sort
+
+doctor: ## Check .env and this host before starting, and say what's wrong (changes nothing)
+	@./doctor.sh
 
 config: ## Check docker-compose.yml and .env, starting nothing
 	$(COMPOSE) config -q
