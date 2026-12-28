@@ -48,6 +48,9 @@ restore: ## Replace the database with a dump from make backup: make restore FILE
 	@read -r -p "This replaces veirahub's whole database with $(FILE) (the current one is dumped first). Type restore to go on: " answer; [ "$$answer" = restore ] || { echo "Not restored."; exit 1; }
 	$(MAKE) backup
 	$(COMPOSE) stop veirahub
-	$(COMPOSE) exec -T postgres psql -U veirahub -d postgres -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS veirahub WITH (FORCE)' -c 'CREATE DATABASE veirahub OWNER veirahub'
+	@# Dropping and making the database takes the cluster's superuser: a new
+	@# install's veirahub role isn't one (postgres-init/), an older
+	@# install's is and has no other.
+	$(COMPOSE) exec -T postgres sh -c 'su=veirahub; psql -U "$$POSTGRES_USER" -d postgres -Atc "select 1" >/dev/null 2>&1 && su="$$POSTGRES_USER"; psql -U "$$su" -d postgres -v ON_ERROR_STOP=1 -c "DROP DATABASE IF EXISTS veirahub WITH (FORCE)" -c "CREATE DATABASE veirahub OWNER veirahub"'
 	$(COMPOSE) exec -T postgres psql -U veirahub -d veirahub -v ON_ERROR_STOP=1 -q -o /dev/null < "$(FILE)"
 	$(COMPOSE) start veirahub
