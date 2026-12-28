@@ -24,6 +24,13 @@ FILE=backup/veirahub-<timestamp>.sql` puts a dump back: it asks you to type
 `restore`, dumps the current database first, stops the hub, replaces the
 database and starts the hub again.
 
+Installed before the database got an app role that isn't a superuser?
+`./drop-db-superuser.sh` switches an existing one over: `veirahub` keeps
+the database and everything in it but stops being the cluster superuser,
+so a hole at the SQL level can't run programs in the postgres container.
+Back up first and stop the hub (the script says how); running it twice is
+harmless.
+
 `monitoring/alerts.yml` has Prometheus alert rules (hub down, a tool that
 stopped checking in, a failed or held directory sync, many failed logins, a
 licence about to expire, an alerts webhook that stopped taking alerts), for a Prometheus scraping `/metrics` with
