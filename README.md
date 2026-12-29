@@ -20,7 +20,9 @@ reverse proxy with TLS in front of it, at the address in
 the audit log and the login limit (20 failed logins per address in 10
 minutes) see people's addresses, not the proxy's. Back up with `make backup`, and keep
 `VEIRAHUB_MASTER_KEY` with the backups: the hub (and `admin create`) won't
-start with another key once its signing key exists. `make restore
+start with another key once its signing key exists; `make rotate-master-key`
+moves to a new one (it stops the hub, re-encrypts every stored secret and
+prints the new key to put in `.env`). `make restore
 FILE=backup/veirahub-<timestamp>.sql` puts a dump back: it asks you to type
 `restore`, dumps the current database first, stops the hub, replaces the
 database and starts the hub again.

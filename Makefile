@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help doctor up up-release down ps logs admin-create admin-reset backup restore config
+.PHONY: help doctor up up-release down ps logs admin-create admin-reset rotate-master-key backup restore config
 
 COMPOSE := docker compose
 BACKUP_DIR ?= ./backup
@@ -36,6 +36,13 @@ admin-create: ## Create the emergency admin: make admin-create USERNAME=rescue (
 
 admin-reset: ## New password and authenticator for the emergency admin, unlocked and logged out: make admin-reset USERNAME=rescue
 	@read -s -p "New password (12+ characters): " pw; echo; printf '%s' "$$pw" | $(COMPOSE) exec -T veirahub /veirahub admin reset -username "$(USERNAME)"
+
+rotate-master-key: ## New VEIRAHUB_MASTER_KEY: stops the hub, re-encrypts every stored secret, prints the new key for .env
+	@command -v openssl >/dev/null || { echo "needs openssl"; exit 2; }
+	$(COMPOSE) stop veirahub
+	@key=$$(openssl rand -hex 32); \
+	printf '%s\n' "$$key" | $(COMPOSE) run --rm -T --no-deps veirahub master-key rotate && \
+	printf '\nNew key: %s\nPut it in .env as VEIRAHUB_MASTER_KEY now (keep the old one until a backup made with the new one exists), then start the hub again (make up-release or make up).\n' "$$key"
 
 backup: ## Dump the database to $(BACKUP_DIR) (keep VEIRAHUB_MASTER_KEY with it)
 	@# Readable by this user only (password hashes, sealed secrets), and
