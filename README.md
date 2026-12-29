@@ -18,7 +18,9 @@ The hub listens on `127.0.0.1:8500` and must be reached over HTTPS: put a
 reverse proxy with TLS in front of it, at the address in
 `VEIRAHUB_PUBLIC_URL`, and set `VEIRAHUB_TRUST_PROXY_HOPS=1` in `.env` so
 the audit log and the login limit (20 failed logins per address in 10
-minutes) see people's addresses, not the proxy's. Back up with `make backup`, and keep
+minutes) see people's addresses, not the proxy's. To upgrade, set a newer `IMAGE_TAG`
+in `.env` and run `make deploy-release`: it backs up first (`SKIP_BACKUP=1`
+skips it), pulls the image and recreates the hub. Back up with `make backup`, and keep
 `VEIRAHUB_MASTER_KEY` with the backups: the hub (and `admin create`) won't
 start with another key once its signing key exists; `make rotate-master-key`
 moves to a new one (it stops the hub, re-encrypts every stored secret and
