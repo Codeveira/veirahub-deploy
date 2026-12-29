@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: help doctor up up-release down ps logs admin-create admin-reset rotate-master-key backup restore config
+.PHONY: help doctor up up-release deploy-release down ps logs admin-create admin-reset rotate-master-key backup restore config
 
 COMPOSE := docker compose
 BACKUP_DIR ?= ./backup
@@ -21,6 +21,13 @@ up: ## Build the hub from ../veirahub and start it
 up-release: ## Start the image GitHub publishes for IMAGE_TAG, building nothing
 	$(COMPOSE) pull
 	$(COMPOSE) up -d --no-build
+
+deploy-release: ## Move to the image of IMAGE_TAG, recreating only the hub; backs up first (SKIP_BACKUP=1 to skip)
+	@# The new version upgrades the database when it starts: a dump taken
+	@# just before is the way back.
+	@[ -n "$(SKIP_BACKUP)" ] || $(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) backup
+	$(COMPOSE) pull veirahub
+	$(COMPOSE) up -d --no-build --no-deps veirahub
 
 down: ## Stop it
 	$(COMPOSE) down
