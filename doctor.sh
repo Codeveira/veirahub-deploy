@@ -52,6 +52,13 @@ else
 	https://*) ok "VEIRAHUB_PUBLIC_URL is $url" ;;
 	*) fail "VEIRAHUB_PUBLIC_URL must be an https:// address" ;;
 	esac
+	# The hub is reached over HTTPS through a reverse proxy (its port is
+	# bound to 127.0.0.1), whose address is all it sees unless told to
+	# trust the proxy's X-Forwarded-For.
+	case "$(env_get VEIRAHUB_TRUST_PROXY_HOPS)" in
+	""|0) warn "VEIRAHUB_TRUST_PROXY_HOPS is unset: the login limit and the audit log see only the proxy's address (one person's failed logins lock everyone out); set it to 1" ;;
+	*) ok "VEIRAHUB_TRUST_PROXY_HOPS is $(env_get VEIRAHUB_TRUST_PROXY_HOPS)" ;;
+	esac
 	tag="$(env_get IMAGE_TAG)"
 	if [ "${tag:-latest}" = latest ]; then warn "IMAGE_TAG is latest: pin a version (e.g. v0.75.0) so an upgrade is a choice"; else ok "IMAGE_TAG is $tag"; fi
 fi
